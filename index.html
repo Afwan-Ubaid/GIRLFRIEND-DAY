@@ -1,0 +1,3051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Magical Surprise For You ✦</title>
+  
+  <!-- Premium Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* Magical Cosmic Design System & Theme Variables */
+    :root {
+      --sky-deep: #241143;
+      --sky-mid: #6c2a68;
+      --sky-pink: #e0468f;
+      --sky-glow: #ffb3d9;
+      --gold: #ffd88a;
+      --gold-soft: #ffe9bd;
+      --plum-text: #3a1030;
+      --cloud: #fff7fb;
+      
+      --accent: var(--sky-pink);
+      --accent-rgb: 224, 70, 143;
+      --accent-hover: #c23e86;
+      --accent-light: rgba(255, 179, 217, 0.15);
+      --text-main: #ffe6f3;
+      --text-muted: #ffb3d9;
+      --border-color: rgba(255, 216, 138, 0.35);
+      --card-bg: rgba(36, 17, 67, 0.82);
+      --glow-accent: rgba(224, 70, 143, 0.45);
+      
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Quicksand', sans-serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: radial-gradient(ellipse at 50% -10%, #4a2166 0%, #241143 55%, #150a29 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* =========================================================
+       BACKGROUND STAGE — fixed, fills viewport, sits behind cards
+    ========================================================== */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* soft glowing moon */
+    .moon {
+      position: absolute;
+      top: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7e6 0%, #ffe9bd 55%, #ffd88a 100%);
+      box-shadow: 0 0 60px 20px rgba(255,216,138,0.35), 0 0 140px 60px rgba(255,216,138,0.12);
+      animation: moon-breathe 6s ease-in-out infinite;
+    }
+    @keyframes moon-breathe { 0%,100%{opacity:0.85;} 50%{opacity:1;} }
+
+    /* twinkling starfield */
+    .star {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle { 0%,100%{ opacity:0.15; transform:scale(0.7);} 50%{ opacity:1; transform:scale(1.3);} }
+
+    /* drifting clouds crossing the whole screen */
+    .cloud {
+      position: absolute;
+      filter: drop-shadow(0 8px 14px rgba(0,0,0,0.15));
+    }
+    .cloud svg { display: block; width: 100%; height: 100%; }
+    @keyframes cross-right {
+      from { transform: translateX(-30vw); }
+      to { transform: translateX(130vw); }
+    }
+    @keyframes cross-left {
+      from { transform: translateX(130vw); }
+      to { transform: translateX(-30vw); }
+    }
+
+    /* cupid + arrow, travels a diagonal path across the sky */
+    .cupid-shot {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.95;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.25));
+    }
+    .cupid-shot .cupid-body { width: 46px; animation: flap 0.5s ease-in-out infinite; }
+    .cupid-shot .arrow-trail { width: 70px; opacity: 0.9; }
+
+    @keyframes flap { 0%,100%{ transform:rotate(-4deg);} 50%{ transform:rotate(6deg);} }
+
+    @keyframes fly-across-1 {
+      0% { transform: translate(-15vw, 60vh) rotate(-8deg); }
+      100% { transform: translate(115vw, 8vh) rotate(-8deg); }
+    }
+    @keyframes fly-across-2 {
+      0% { transform: translate(115vw, 20vh) rotate(190deg); }
+      100% { transform: translate(-15vw, 70vh) rotate(190deg); }
+    }
+
+    /* ambient floating sparkles (mysterious fantasy dust) */
+    .dust {
+      position: absolute;
+      font-size: 14px;
+      color: var(--gold-soft);
+      animation: dust-float 8s ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes dust-float {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.1); }
+    }
+
+    /* shooting star */
+    .shooting-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 6px 2px rgba(255,255,255,0.8);
+    }
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      width: 120px;
+      height: 1.5px;
+      background: linear-gradient(to left, rgba(255,255,255,0.9), rgba(255,255,255,0));
+      transform-origin: right center;
+    }
+    @keyframes shoot {
+      0% { transform: translate(0,0); opacity:1; }
+      85% { opacity: 1; }
+      100% { transform: translate(var(--sx), var(--sy)); opacity:0; }
+    }
+
+    /* arrow striking a badge */
+    .homing-arrow {
+      position: fixed;
+      width: 60px;
+      z-index: 3;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    }
+    .impact-burst {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(circle, #fff 0%, var(--gold) 40%, transparent 75%);
+      animation: impact-pop 0.6s ease-out forwards;
+    }
+    @keyframes impact-pop {
+      0% { transform: scale(0.3); opacity: 1; }
+      60% { transform: scale(4); opacity: 0.8; }
+      100% { transform: scale(6.5); opacity: 0; }
+    }
+    .badge-flash { animation: badge-flash-kf 0.7s ease-out; }
+    @keyframes badge-flash-kf {
+      0% { box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+      30% { box-shadow: 0 8px 24px rgba(0,0,0,0.18), 0 0 40px 18px rgba(255,216,138,0.9); }
+      100% { box-shadow: 0 8px 24px rgba(0,0,0,0.18); }
+    }
+
+    /* interactive: cursor sparkle trail */
+    .mouse-spark {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, var(--gold) 60%, transparent 100%);
+      pointer-events: none;
+      z-index: 100002;
+      animation: spark-fade 0.9s ease-out forwards;
+    }
+    @keyframes spark-fade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.2) translateY(14px); }
+    }
+
+    /* click heart burst */
+    .click-heart {
+      position: fixed;
+      font-size: 18px;
+      pointer-events: none;
+      z-index: 100003;
+      animation: heart-burst 1.1s ease-out forwards;
+    }
+    @keyframes heart-burst {
+      0% { opacity: 1; transform: translate(0,0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) - 60px)) scale(1.2); }
+    }
+
+    /* =========================================================
+       FOREGROUND LAYOUTS
+       ========================================================== */
+    
+    /* SPLASH STAGE — holds the two cards side-by-side */
+    .stage {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 70px 24px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .stage.fade-out {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    /* Card styling */
+    .card {
+      position: relative;
+      width: 340px;
+      min-height: 520px;
+      border-radius: 28px;
+      overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255,216,138,0.32) 0%, rgba(255,216,138,0) 45%),
+        linear-gradient(160deg, #7b2d6b 0%, #c23e86 45%, #e0468f 75%, #ff8ac2 100%);
+      box-shadow: 0 30px 60px -20px rgba(58,16,87,0.7), 0 0 0 1px rgba(255,255,255,0.08) inset;
+      padding: 38px 30px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      backdrop-filter: blur(1px);
+    }
+
+    /* starfield inside card */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20% 15%, #fff 100%, transparent),
+        radial-gradient(1.5px 1.5px at 75% 25%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 40% 8%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 85% 60%, #fff 100%, transparent),
+        radial-gradient(1.5px 1.5px at 12% 70%, #fff 100%, transparent),
+        radial-gradient(1px 1px at 60% 85%, #fff 100%, transparent);
+      opacity: 0.5;
+      animation: twinkle 4s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    /* Badge Ring styling */
+    .badge-ring {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 30px;
+    }
+
+    .badge-ring::before {
+      content: '';
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255,255,255,0.65);
+      animation: spin 30s linear infinite;
+    }
+
+    .badge-ring::after {
+      content: '';
+      position: absolute;
+      inset: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,216,138,0.45) 0%, transparent 70%);
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform:rotate(360deg);} }
+    @keyframes pulse-glow { 0%,100%{ opacity:0.55; transform:scale(0.95);} 50%{opacity:1; transform:scale(1.08);} }
+
+    .badge {
+      position: relative;
+      z-index: 2;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff 0%, #fff0f7 60%, #ffe0ee 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      transition: all 0.3s ease;
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--sky-pink);
+      font-size: 14px;
+    }
+
+    .big-day {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--sky-pink);
+      margin-top: 2px;
+    }
+
+    h1.title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 30px;
+      color: #fff;
+      margin: 0 0 12px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .sparkle-icon { color: var(--gold); }
+
+    p.sub {
+      color: #ffe6f3;
+      font-size: 15.5px;
+      line-height: 1.55;
+      max-width: 260px;
+      margin: 0 0 30px;
+    }
+
+    /* Splash Call-To-Action buttons */
+    .cta {
+      position: relative;
+      z-index: 2;
+      border: none;
+      cursor: pointer;
+      padding: 15px 30px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--plum-text);
+      background: linear-gradient(135deg, #fff 0%, var(--gold-soft) 100%);
+      box-shadow: 0 10px 25px -6px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.5) inset;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -6px rgba(0,0,0,0.4); }
+
+    .hint {
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      text-align: center;
+      color: #ffd9ec;
+      opacity: 0.55;
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       LOCK SCREEN OVERLAY (Gateway card)
+       ========================================================== */
+    .lock-screen-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(21, 10, 41, 0.45);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .lock-screen-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lock-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .lock-dot.filled {
+      background: var(--gold);
+      transform: scale(1.2);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 220px;
+      margin-bottom: 24px;
+    }
+
+    .keypad-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .keypad-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 216, 138, 0.25);
+      border-color: var(--gold);
+      color: var(--plum-text);
+    }
+
+    .keypad-btn.empty {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .keypad-btn.action {
+      background: rgba(255, 179, 217, 0.15);
+      border-color: rgba(255, 179, 217, 0.3);
+      font-size: 1.1rem;
+    }
+
+    .hint-trigger {
+      font-size: 0.85rem;
+      color: var(--sky-glow);
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: color 0.2s ease;
+    }
+
+    .hint-trigger:hover {
+      color: var(--gold);
+    }
+
+    /* =========================================================
+       MAIN SURPRISE INTERFACE CONTAINER
+       ========================================================== */
+    .app-frame-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.95);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .app-frame-container.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 480px;
+      height: 100%;
+      max-height: 800px;
+      background: rgba(36, 17, 67, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 216, 138, 0.2);
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05) inset;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 216, 138, 0.15);
+      background: rgba(21, 10, 41, 0.45);
+    }
+
+    .top-logo {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+
+    /* Floating BGM Controller Panel */
+    .music-floating-widget {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(36, 17, 67, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 216, 138, 0.25);
+      padding: 8px;
+      border-radius: 40px;
+      z-index: 10005;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .music-disc {
+      width: 32px;
+      height: 32px;
+      background: var(--sky-pink);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 10px var(--sky-pink);
+      transition: transform 0.3s ease;
+    }
+
+    .music-disc.playing svg {
+      animation: spin 3.5s linear infinite;
+    }
+
+    .music-controls-expanded {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      transition: width 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .music-floating-widget.expanded .music-controls-expanded {
+      width: 180px;
+      padding-right: 8px;
+    }
+
+    .music-title-marquee {
+      font-size: 0.7rem;
+      color: var(--gold-soft);
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      height: 14px;
+    }
+
+    .marquee-text {
+      display: inline-block;
+      animation: marquee 8s linear infinite;
+      padding-left: 100%;
+    }
+
+    @keyframes marquee {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-100%, 0, 0); }
+    }
+
+    .control-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .music-play-btn {
+      background: none;
+      border: none;
+      color: var(--gold);
+      cursor: pointer;
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .volume-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.2);
+      outline: none;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 8px 10px 14px;
+      background: rgba(21, 10, 41, 0.95);
+      border-top: 1px solid rgba(255, 216, 138, 0.15);
+      z-index: 10;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      gap: 4px;
+      padding: 6px 10px;
+      border-radius: 16px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .nav-item svg {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.2s ease, fill 0.2s ease;
+    }
+
+    .nav-item:hover { color: var(--gold); }
+    .nav-item.active { color: var(--gold); font-weight: 600; }
+    .nav-item.active svg { transform: scale(1.15) translateY(-2px); stroke: var(--gold); }
+    
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      width: 16px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 99px;
+      box-shadow: 0 0 6px var(--gold);
+    }
+
+    /* Main Viewport Content */
+    .main-viewport {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px;
+      position: relative;
+      scrollbar-width: none;
+    }
+    .main-viewport::-webkit-scrollbar { display: none; }
+
+    .tab-section {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      animation: slideInTab 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .tab-section.active { display: flex; }
+    @keyframes slideInTab {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    .section-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .section-subtitle.hand {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+
+    /* Common Button Design */
+    .primary-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.25);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      align-self: center;
+    }
+    .primary-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(var(--accent-rgb), 0.35);
+    }
+
+    /* Floating hearts when tapping/gifting */
+    .floating-heart {
+      position: absolute;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: floatHeart 1.2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      opacity: 0;
+      z-index: 100;
+    }
+    @keyframes floatHeart {
+      0% {
+        transform: translate(-50%, -50%) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--drift)), calc(-50% - 100px)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Floating petals (rose petal storm) */
+    #petal-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99999;
+      overflow: hidden;
+    }
+    .petal {
+      position: absolute;
+      background: radial-gradient(circle at 35% 35%, #ffb3d9 0%, var(--sky-pink) 65%, #c23e86 100%);
+      border-radius: 50% 0 50% 50%;
+      opacity: 0.85;
+      pointer-events: none;
+      animation: fallPetal linear forwards;
+    }
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(105vh) translateX(120px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .tap-remove-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .flower-interactive-group.growing {
+      animation: growFlower 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes growFlower {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+
+    /* =========================================================
+       TAB 1: LETTER VIEW
+       ========================================================== */
+    .envelope-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 350px;
+      position: relative;
+    }
+
+    .envelope-3d {
+      width: 280px;
+      height: 180px;
+      background: rgba(108, 42, 104, 0.4);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+      margin-bottom: 20px;
+    }
+    .envelope-3d:hover {
+      transform: scale(1.03) translateY(-4px);
+      box-shadow: 0 30px 50px rgba(0,0,0,0.4);
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: rgba(36, 17, 67, 0.9);
+      border-radius: 12px;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .envelope-back::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 0; height: 0;
+      border-style: solid; border-width: 90px 140px 90px 0;
+      border-color: transparent rgba(255, 255, 255, 0.08) transparent transparent;
+    }
+    .envelope-back::after {
+      content: ''; position: absolute; top: 0; right: 0; width: 0; height: 0;
+      border-style: solid; border-width: 90px 0 90px 140px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.08);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 140px 100px 140px;
+      border-color: transparent transparent rgba(108, 42, 104, 0.8) transparent;
+      z-index: 3;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 90px 140px 0 140px;
+      border-color: rgba(74, 33, 102, 0.95) transparent transparent transparent;
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 4;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 75px;
+      left: 125px;
+      width: 32px;
+      height: 32px;
+      background: var(--gold);
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--plum-text);
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(255,216,138,0.4);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .envelope-3d:hover .wax-seal { transform: scale(1.1) rotate(15deg); }
+
+    .envelope-3d.open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope-3d.open .wax-seal { transform: scale(0) rotate(180deg); }
+
+    .letter-paper {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      z-index: 2;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: var(--font-hand);
+      font-size: 1.15rem;
+      line-height: 1.4;
+      color: var(--plum-text);
+    }
+    .envelope-3d.open .letter-paper { transform: translateY(-110px) scaleY(1.05); z-index: 10; box-shadow: var(--shadow-lg); }
+
+    .full-letter-card {
+      display: none;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+      font-family: var(--font-hand);
+      font-size: 1.45rem;
+      line-height: 1.6;
+      color: var(--plum-text);
+      animation: expandLetter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      position: relative;
+    }
+    .full-letter-card::before {
+      content: ''; position: absolute; top: -10px; left: 40px; width: 80px; height: 20px;
+      background: rgba(255, 216, 138, 0.4); transform: rotate(-4deg);
+    }
+    @keyframes expandLetter {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* =========================================================
+       TAB 2: TRUTHS VIEW
+       ========================================================== */
+    .truths-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .scratch-card {
+      position: relative;
+      aspect-ratio: 1.35;
+      background: rgba(36, 17, 67, 0.9);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scratch-content {
+      position: absolute;
+      inset: 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      z-index: 1;
+    }
+
+    .truth-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .truth-heading {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .truth-text {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    .scratch-card canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: pointer;
+      transition: opacity 0.5s ease;
+      touch-action: none;
+    }
+    .scratch-card canvas.scratched { opacity: 0; pointer-events: none; }
+
+    /* =========================================================
+       TAB 3: MEMORIES VIEW (POLAROIDS)
+       ========================================================== */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .polaroid-card {
+      background: #ffffff;
+      padding: 10px 10px 16px;
+      border: 1px solid rgba(0,0,0,0.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: rotate(var(--angle, 0deg));
+    }
+    .polaroid-card:hover {
+      transform: scale(1.05) rotate(0deg) translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+      z-index: 5;
+    }
+
+    .polaroid-img-wrapper {
+      width: 100%;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 2px;
+      margin-bottom: 8px;
+      background: #f5f0eb;
+    }
+    .polaroid-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .polaroid-card:hover .polaroid-img-wrapper img { transform: scale(1.08); }
+
+    .polaroid-caption {
+      font-family: var(--font-hand);
+      font-size: 1rem;
+      text-align: center;
+      color: var(--plum-text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 10, 41, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox-modal.active { display: flex; opacity: 1; }
+
+    .lightbox-content {
+      max-width: 400px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 16px 16px 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .lightbox-modal.active .lightbox-content { transform: scale(1); }
+
+    .lightbox-close {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--plum-text);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .lightbox-img-wrapper {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      aspect-ratio: 1;
+    }
+    .lightbox-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+    .lightbox-quote { font-family: var(--font-hand); font-size: 1.45rem; text-align: center; color: var(--plum-text); padding: 0 10px; line-height: 1.4; }
+
+    /* =========================================================
+       TAB 4: CHEMISTRY METER VIEW
+       ========================================================== */
+    .meter-card {
+      background: rgba(36, 17, 67, 0.95);
+      border: 1.5px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-group label { font-size: 0.78rem; font-weight: 600; color: var(--gold-soft); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .input-field {
+      width: 100%;
+      padding: 10px 16px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+      background-color: var(--sky-deep);
+      color: #fff;
+    }
+    .input-field:focus { border-color: var(--gold); }
+
+    .meter-quiz { border-top: 1px dashed var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .quiz-question { display: flex; flex-direction: column; gap: 8px; }
+    .quiz-q-text { font-size: 0.85rem; font-weight: 600; color: #fff; }
+    .quiz-options { display: grid; grid-template-columns: 1fr; gap: 8px; }
+
+    .option-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      text-align: left;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      color: #fff;
+      transition: all 0.2s ease;
+    }
+    .option-btn:hover { background: rgba(255, 179, 217, 0.15); border-color: var(--sky-glow); }
+    .option-btn.selected { background: var(--accent); color: #ffffff; border-color: var(--gold); }
+
+    .meter-loader { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 40px 0; }
+    .pulsing-heart-icon { width: 60px; height: 60px; color: var(--accent); animation: pulseLarge 0.8s ease-in-out infinite alternate; margin-bottom: 20px; }
+    @keyframes pulseLarge { 0% { transform: scale(0.9); } 100% { transform: scale(1.15); filter: drop-shadow(0 0 10px var(--glow-accent)); } }
+    .loader-status { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); height: 20px; }
+
+    .meter-result { display: none; flex-direction: column; align-items: center; text-align: center; padding: 20px 0; }
+    .result-score { font-family: var(--font-serif); font-size: 4.5rem; font-weight: 800; color: var(--gold); line-height: 1; margin-bottom: 8px; text-shadow: 0 0 12px rgba(255,216,138,0.4); }
+    .result-message { font-family: var(--font-hand); font-size: 1.6rem; color: #fff; margin-bottom: 24px; line-height: 1.3; }
+
+    /* =========================================================
+       TAB 5: HEARTBEATS VIEW
+       ========================================================== */
+    .heart-visualizer {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 380px;
+      position: relative;
+    }
+
+    .beating-heart-wrapper {
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .beating-heart-svg {
+      width: 100%;
+      height: 100%;
+      fill: var(--accent);
+      filter: drop-shadow(0 4px 16px var(--glow-accent));
+      animation: heartPulse 1.2s infinite cubic-bezier(0.215, 0.610, 0.355, 1);
+      transform-origin: center;
+      transition: transform 0.1s ease;
+    }
+    .beating-heart-wrapper:active .beating-heart-svg { transform: scale(0.85); }
+    @keyframes heartPulse {
+      0% { transform: scale(1); }
+      15% { transform: scale(1.16); }
+      30% { transform: scale(1.02); }
+      45% { transform: scale(1.2); }
+      70% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+
+    .heart-ripple {
+      position: absolute;
+      border: 2px solid var(--accent);
+      border-radius: 50%;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      animation: pulseRipple 2.4s infinite linear;
+    }
+    @keyframes pulseRipple { 0% { transform: scale(0.9); opacity: 0.5; } 100% { transform: scale(1.8); opacity: 0; } }
+
+    .beats-display { font-size: 1.15rem; font-weight: 600; color: #ffffff; margin-bottom: 8px; }
+    .beats-note { font-family: var(--font-hand); font-size: 1.35rem; color: var(--gold); min-height: 40px; text-align: center; padding: 0 20px; transition: all 0.3s ease; }
+
+    /* =========================================================
+       TAB 6: BOUQUET BUILDER VIEW
+       ========================================================== */
+    .bouquet-builder-panel { display: flex; flex-direction: column; gap: 16px; }
+
+    .bouquet-display-box {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(180deg, #30174e, #1c0b33);
+      border: 1.5px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .builder-selectors {
+      background: rgba(36, 17, 67, 0.95);
+      border: 1.5px solid var(--border-color);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .select-group { display: flex; flex-direction: column; gap: 6px; }
+    .select-label { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .flower-options-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .flower-btn {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .flower-btn:hover { border-color: var(--sky-glow); background-color: rgba(255, 179, 217, 0.15); }
+    .flower-btn.active { background: var(--gold); color: var(--plum-text); border-color: var(--gold); }
+
+    .color-options-row { display: flex; gap: 12px; align-items: center; }
+
+    .color-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px var(--border-color);
+      transition: all 0.2s ease;
+    }
+    .color-dot.active { transform: scale(1.15); box-shadow: 0 0 0 2px var(--gold); }
+
+    .builder-buttons { display: grid; grid-template-columns: 1fr 50px; gap: 10px; }
+
+    .gift-bouquet-btn { margin-top: 6px; width: 100%; background: transparent; border: 1.5px solid var(--gold); color: var(--gold); box-shadow: none; }
+    .gift-bouquet-btn:hover { background: rgba(255, 216, 138, 0.1); }
+
+    .flower-interactive-group { cursor: pointer; }
+    .flower-interactive-group:hover .flower-head { filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15)) brightness(1.05); }
+
+    /* Bouquet Gifting Modal */
+    .gift-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(21, 10, 41, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .gift-modal.active { display: flex; opacity: 1; }
+
+    .gift-modal-content {
+      max-width: 420px;
+      width: 100%;
+      background: var(--sky-deep);
+      border: 1.5px solid var(--border-color);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: scale(0.9);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .gift-modal.active .gift-modal-content { transform: scale(1); }
+
+    .gift-bouquet-svg-container { width: 200px; height: 200px; margin-bottom: 20px; filter: drop-shadow(0 6px 12px rgba(255,216,138,0.2)); }
+
+    .gift-card-note {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px;
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      line-height: 1.5;
+      color: var(--plum-text);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      position: relative;
+      width: 100%;
+    }
+    .gift-card-note::after { content: '💐'; position: absolute; bottom: -10px; right: 15px; font-size: 1.5rem; }
+
+    /* Utilities */
+    .hint-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 110000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hint-modal-content {
+      background: rgba(36, 17, 67, 0.95);
+      border: 1.5px solid var(--border-color);
+      padding: 24px;
+      border-radius: 20px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .hint-modal-title { font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 8px; color: var(--gold); }
+    .hint-modal-body { font-size: 0.9rem; color: #fff; margin-bottom: 20px; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Living background stage -->
+  <div id="bg-stage">
+    <div class="moon"></div>
+  </div>
+
+  <p class="hint" id="ambient-hint">✦ move your cursor around — the sky is alive ✦</p>
+
+  <!-- Passcode Unlock Hint Modal -->
+  <div class="hint-modal" id="hint-modal">
+    <div class="hint-modal-content">
+      <h3 class="hint-modal-title">Need a Hint?</h3>
+      <p class="hint-modal-body">Try entering the date of this magical month: <strong>0108</strong> (August 1st) 🌸</p>
+      <button class="primary-btn" style="padding: 8px 20px; font-size: 0.85rem;" onclick="toggleHintModal(false)">Got it!</button>
+    </div>
+  </div>
+
+  <!-- Background BGM Audio Element -->
+  <audio id="bgm-player" preload="auto" loop src="song/mp3indirdur-Gym-Class-Heroes-Take-a-Look-at-My-Girlfriend.mp3"></audio>
+
+  <!-- Floating Music Controller Disk -->
+  <div class="music-floating-widget" id="music-widget">
+    <div class="music-disc" id="music-disc-btn" onclick="toggleMusicWidget(event)">
+      <!-- Disc Icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </div>
+    <div class="music-controls-expanded" id="music-controls">
+      <div class="music-title-marquee">
+        <span class="marquee-text">Take a Look at My Girlfriend 🎵</span>
+      </div>
+      <div class="control-row">
+        <button class="music-play-btn" onclick="toggleAudio(event)" id="widget-play-btn">
+          <!-- Pause icon initially -->
+          <svg id="widget-pause-svg" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          <svg id="widget-play-svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </button>
+        <input type="range" class="volume-slider" id="widget-volume-slider" min="0" max="1" step="0.05" value="0.5" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Petals & Sparkle trail overlay container -->
+  <div id="petal-container"></div>
+
+  <!-- ==================== SPLASH STAGE (Landing page sequential cards) ==================== -->
+  <div class="stage" id="splash-stage">
+    
+    <!-- CARD 1 : AUG 1 -->
+    <div class="card" id="splash-card-1">
+      <div class="badge-ring">
+        <div class="badge">
+          <div>
+            <div class="eyebrow">AUG</div>
+            <div class="big-day">1</div>
+          </div>
+        </div>
+      </div>
+      <h1 class="title">August 1st <span class="sparkle-icon">✦</span></h1>
+      <p class="sub">A beautiful new month begins, but today holds a very special magic&hellip;</p>
+      <button class="cta" onclick="goToSplash2()">Step Inside <span>&#8594;</span></button>
+    </div>
+
+    <!-- CARD 2 : GIRLFRIEND'S DAY -->
+    <div class="card hidden" id="splash-card-2">
+      <div class="badge-ring">
+        <div class="badge">
+          <!-- Heart Icon Badge -->
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s-7.5-4.8-10-9.3C.4 8.2 2.3 4.5 6 4c2.1-.3 4 .8 6 3 2-2.2 3.9-3.3 6-3 3.7.5 5.6 4.2 4 7.7C19.5 16.2 12 21 12 21z" fill="url(#g)"/>
+            <path d="M8.5 12.5l2 2 4-4.5" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="g" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#ff5f8f"/><stop offset="1" stop-color="#ffb64f"/></linearGradient></defs>
+          </svg>
+        </div>
+      </div>
+      <h1 class="title">Happy Girlfriend&rsquo;s Day</h1>
+      <p class="sub">A little digital box built to celebrate the best person in the world. Just for you.</p>
+      <button class="cta" onclick="enterLockScreen()">Open Gift <span>&#127873;</span></button>
+    </div>
+
+  </div>
+
+
+  <!-- ==================== LOCK SCREEN OVERLAY ==================== -->
+  <div class="lock-screen-overlay" id="lock-screen-overlay">
+    <div class="card" style="min-height: auto; padding-bottom: 24px;">
+      <div class="lock-icon-wrapper" style="margin-bottom: 12px;">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="5" y="11" width="14" height="10" rx="3" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"/>
+          <path d="M12 17V15" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M8 11V7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7V11" stroke="var(--sky-glow)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h2 style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 6px; color:#fff;">For You Only</h2>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 24px;">Enter the passcode to open your gift</p>
+
+      <div class="dots-container" style="display:flex; gap: 14px; margin-bottom: 30px;">
+        <div class="lock-dot" id="pass-dot-1"></div>
+        <div class="lock-dot" id="pass-dot-2"></div>
+        <div class="lock-dot" id="pass-dot-3"></div>
+        <div class="lock-dot" id="pass-dot-4"></div>
+      </div>
+
+      <div class="keypad-grid">
+        <button class="keypad-btn" onclick="typeCode(1)">1</button>
+        <button class="keypad-btn" onclick="typeCode(2)">2</button>
+        <button class="keypad-btn" onclick="typeCode(3)">3</button>
+        <button class="keypad-btn" onclick="typeCode(4)">4</button>
+        <button class="keypad-btn" onclick="typeCode(5)">5</button>
+        <button class="keypad-btn" onclick="typeCode(6)">6</button>
+        <button class="keypad-btn" onclick="typeCode(7)">7</button>
+        <button class="keypad-btn" onclick="typeCode(8)">8</button>
+        <button class="keypad-btn" onclick="typeCode(9)">9</button>
+        <button class="keypad-btn empty"></button>
+        <button class="keypad-btn" onclick="typeCode(0)">0</button>
+        <button class="keypad-btn action" onclick="backspaceCode()">⌫</button>
+      </div>
+
+      <span class="hint-trigger" onclick="toggleHintModal(true)">need a hint?</span>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN SURPRISE CONTENT CONTAINER ==================== -->
+  <div class="app-frame-container" id="main-app-container">
+    <div class="app-frame">
+      
+      <!-- Top header bar -->
+      <header class="top-bar">
+        <div class="top-logo">For You ✦</div>
+      </header>
+
+      <!-- Viewport area -->
+      <main class="main-viewport" id="viewport">
+
+        <!-- TAB 1: Letter Section -->
+        <section class="tab-section active" id="tab-letter">
+          <h2 class="section-title">A Letter for You</h2>
+          <p class="section-subtitle hand">Click the envelope to open</p>
+          
+          <div class="envelope-container">
+            <div class="envelope-3d" id="envelope" onclick="openEnvelope()">
+              <div class="envelope-flap"></div>
+              <div class="envelope-paper">
+                <p>Hey You!</p>
+                <p style="font-size: 0.95rem; margin-top: 8px;">I built a little corner of the internet just for you... 🌸</p>
+              </div>
+              <div class="envelope-back"></div>
+              <div class="envelope-bottom"></div>
+              <div class="wax-seal">✦</div>
+            </div>
+
+            <div class="full-letter-card" id="full-letter">
+              <div class="letter-body">
+                Hey you,
+
+                I'm not great at saying this stuff out loud, so I made you a page instead — our memories, a virtual bouquet, and a few things I actually mean.
+
+                Thank you for picking up the phone, for the advice I didn't ask for but definitely needed, and for staying through every version of me.
+
+                You've got a person in your corner permanently. That's me.
+              </div>
+              <button class="primary-btn" onclick="navigateToTab('truths')">See Little Truths →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: Truths Section -->
+        <section class="tab-section" id="tab-truths">
+          <h2 class="section-title">Six Little Truths</h2>
+          <p class="section-subtitle">Scratch each card to reveal what lies beneath 🌸</p>
+          
+          <div class="truths-grid">
+            <!-- Truth 1 -->
+            <div class="scratch-card">
+              <div class="scratch-content">
+                <span class="truth-num">01</span>
+                <h3 class="truth-heading">You show up</h3>
+                <p class="truth-text">You notice when something is slightly off before I even say a single word.</p>
+              </div>
+              <canvas class="scratch-canvas"></canvas>
+            </div>
+            <!-- Truth 2 -->
+            <div class="scratch-card">
+              <div class="scratch-content">
+                <span class="truth-num">02</span>
+                <h3 class="truth-heading">You're funny</h3>
+                <p class="truth-text">Half of my absolute best memories are doing literally nothing and laughing together.</p>
+              </div>
+              <canvas class="scratch-canvas"></canvas>
+            </div>
+            <!-- Truth 3 -->
+            <div class="scratch-card">
+              <div class="scratch-content">
+                <span class="truth-num">03</span>
+                <h3 class="truth-heading">You're stuck</h3>
+                <p class="truth-text">Years down the line, and you still pick up my calls on the very first ring.</p>
+              </div>
+              <canvas class="scratch-canvas"></canvas>
+            </div>
+            <!-- Truth 4 -->
+            <div class="scratch-card">
+              <div class="scratch-content">
+                <span class="truth-num">04</span>
+                <h3 class="truth-heading">You're honest</h3>
+                <p class="truth-text">You tell me exactly what I need to hear, but always with the utmost kindness.</p>
+              </div>
+              <canvas class="scratch-canvas"></canvas>
+            </div>
+            <!-- Truth 5 -->
+            <div class="scratch-card">
+              <div class="scratch-content">
+                <span class="truth-num">05</span>
+                <h3 class="truth-heading">You remember</h3>
+                <p class="truth-text">You recall the smallest, most random details that I mentioned months ago.</p>
+              </div>
+              <canvas class="scratch-canvas"></canvas>
+            </div>
+            <!-- Truth 6 -->
+            <div class="scratch-card">
+              <div class="scratch-content">
+                <span class="truth-num">06</span>
+                <h3 class="truth-heading">You're home</h3>
+                <p class="truth-text">No catch-up needed. Whenever we meet, we pick right back up where we left off.</p>
+              </div>
+              <canvas class="scratch-canvas"></canvas>
+            </div>
+          </div>
+
+          <button class="primary-btn" onclick="navigateToTab('memories')">View Memories →</button>
+        </section>
+
+        <!-- TAB 3: Memories Section (WhatsApp integration) -->
+        <section class="tab-section" id="tab-memories">
+          <h2 class="section-title">A Few Memories</h2>
+          <p class="section-subtitle">Tap any photo to hold onto it a little longer</p>
+
+          <div class="memories-grid">
+            <!-- Polaroid 1 -->
+            <div class="polaroid-card" style="--angle: -2deg;" onclick="openLightbox(this.querySelector('img').src, 'the first spark ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/1.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">the first spark ✦</div>
+            </div>
+            <!-- Polaroid 2 -->
+            <div class="polaroid-card" style="--angle: 3deg;" onclick="openLightbox(this.querySelector('img').src, 'always laughing ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/2.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">always laughing ✦</div>
+            </div>
+            <!-- Polaroid 3 -->
+            <div class="polaroid-card" style="--angle: -3deg;" onclick="openLightbox(this.querySelector('img').src, 'warm sunsets ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/3.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">warm sunsets ✦</div>
+            </div>
+            <!-- Polaroid 4 -->
+            <div class="polaroid-card" style="--angle: 1deg;" onclick="openLightbox(this.querySelector('img').src, 'holding you close ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/4.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">holding you close ✦</div>
+            </div>
+            <!-- Polaroid 5 -->
+            <div class="polaroid-card" style="--angle: -1deg;" onclick="openLightbox(this.querySelector('img').src, 'our happy place ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/5.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">our happy place ✦</div>
+            </div>
+            <!-- Polaroid 6 -->
+            <div class="polaroid-card" style="--angle: 2deg;" onclick="openLightbox(this.querySelector('img').src, 'cozy mornings ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/6.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">cozy mornings ✦</div>
+            </div>
+            <!-- Polaroid 7 -->
+            <div class="polaroid-card" style="--angle: -2deg;" onclick="openLightbox(this.querySelector('img').src, 'adventures with you ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/7.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1464746133101-a2c3f88e0dd9?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">adventures with you ✦</div>
+            </div>
+            <!-- Polaroid 8 -->
+            <div class="polaroid-card" style="--angle: 3deg;" onclick="openLightbox(this.querySelector('img').src, 'forever & always ✦')">
+              <div class="polaroid-img-wrapper">
+                <img src="resorces/8.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80';" alt="Memory" />
+              </div>
+              <div class="polaroid-caption">forever & always ✦</div>
+            </div>
+          </div>
+
+          <button class="primary-btn" onclick="navigateToTab('meter')">Test Compatibility →</button>
+        </section>
+
+        <!-- TAB 4: Chemistry Meter Section -->
+        <section class="tab-section" id="tab-meter">
+          <h2 class="section-title">Love Compatibility</h2>
+          <p class="section-subtitle">Calculate our alignment in the stars 💖</p>
+
+          <!-- Initial Form & Quiz Panel -->
+          <div class="meter-card" id="meter-card-form">
+            <div class="input-group">
+              <label for="meter-name-1">Your Name</label>
+              <input type="text" id="meter-name-1" class="input-field" placeholder="Enter your name..." />
+            </div>
+            <div class="input-group">
+              <label for="meter-name-2">Her Name</label>
+              <input type="text" id="meter-name-2" class="input-field" placeholder="Enter her name..." />
+            </div>
+
+            <div class="meter-quiz">
+              <h4 style="font-size: 0.9rem; color: #fff; margin-bottom: 4px;">Quick Relationship Test</h4>
+              
+              <div class="quiz-question">
+                <span class="quiz-q-text">1. What's our absolute happy place?</span>
+                <div class="quiz-options">
+                  <button class="option-btn" data-q="1" data-val="A" onclick="selectOption(this)">Cozy movie nights under blankets</button>
+                  <button class="option-btn" data-q="1" data-val="B" onclick="selectOption(this)">Exploring new parks and places</button>
+                  <button class="option-btn" data-q="1" data-val="C" onclick="selectOption(this)">Deep talks in quiet cafés</button>
+                </div>
+              </div>
+
+              <div class="quiz-question" style="margin-top: 10px;">
+                <span class="quiz-q-text">2. Who loves the other more?</span>
+                <div class="quiz-options">
+                  <button class="option-btn" data-q="2" data-val="A" onclick="selectOption(this)">I do, obviously!</button>
+                  <button class="option-btn" data-q="2" data-val="B" onclick="selectOption(this)">No, she does!</button>
+                  <button class="option-btn" data-q="2" data-val="C" onclick="selectOption(this)">It's a perfect 50/50 balance</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="primary-btn" style="margin-top: 10px;" onclick="startCompatibilityCalculation()">Calculate Compatibility ✦</button>
+          </div>
+
+          <!-- Calculator Loader Overlay -->
+          <div class="meter-loader" id="meter-loader">
+            <svg class="pulsing-heart-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <div class="loader-status" id="loader-status-text">Analyzing cosmic paths...</div>
+          </div>
+
+          <!-- Calculation Result -->
+          <div class="meter-card" id="meter-result-box" style="display:none;">
+            <div class="meter-result">
+              <div class="result-score" id="result-score-val">100%</div>
+              <div class="result-message" id="result-msg-text">Perfect Harmony!</div>
+              <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; margin-bottom: 20px;">
+                Our chemical alignment is off the charts. The universe wrote our names together in the stars.
+              </p>
+              <button class="primary-btn" style="background:var(--accent-hover);" onclick="resetCompatibilityCalculator()">Try Again ↺</button>
+            </div>
+          </div>
+
+          <button class="primary-btn" style="margin-top: 24px;" onclick="navigateToTab('heart')">Send Heartbeats →</button>
+        </section>
+
+        <!-- TAB 5: Heartbeat Section -->
+        <section class="tab-section" id="tab-heart">
+          <h2 class="section-title">My Heart for You</h2>
+          <p class="section-subtitle">Tap the heart to send a pulse 💓</p>
+          
+          <div class="heart-visualizer">
+            <div class="beating-heart-wrapper" onclick="sendHeartbeat(event)">
+              <div class="heart-ripple"></div>
+              <svg class="beating-heart-svg" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+
+            <div class="beats-display">Beats Sent: <span id="heartbeat-counter">0</span></div>
+            <div class="beats-note" id="heartbeat-bubble">Tap to show how much you care... ✦</div>
+          </div>
+
+          <button class="primary-btn" onclick="navigateToTab('bouquet')">Build a Bouquet →</button>
+        </section>
+
+        <!-- TAB 6: Bouquet Builder Section -->
+        <section class="tab-section" id="tab-bouquet">
+          <h2 class="section-title">Build a Bouquet</h2>
+          <p class="section-subtitle">Plant flowers to craft a customized surprise bouquet 💐</p>
+
+          <div class="bouquet-builder-panel">
+            
+            <div class="bouquet-display-box">
+              <svg id="bouquet-svg" viewBox="0 0 400 300" width="100%" height="100%">
+                <ellipse cx="200" cy="285" rx="60" ry="8" fill="rgba(21, 10, 41, 0.2)" />
+                
+                <g id="stems-group"></g>
+
+                <g id="wrapping-paper-group">
+                  <!-- Dark Purple wrap cone -->
+                  <path d="M 160,200 L 240,200 L 260,285 L 140,285 Z" fill="var(--sky-deep)" stroke="var(--border-color)" stroke-width="1.5" />
+                  <path d="M 140,285 C 140,285 200,296 260,285 L 250,215 L 150,215 Z" fill="var(--sky-mid)" opacity="0.8" />
+                  
+                  <!-- Gold Ribbon Tie -->
+                  <path d="M 185,230 C 172,215 160,235 185,235 C 192,235 196,230 200,230 C 204,230 208,235 215,235 C 240,235 228,215 215,230 Z" fill="var(--gold)" />
+                  <circle cx="200" cy="230" r="4" fill="var(--gold)" />
+                  <path d="M 197,232 L 188,255 L 193,256 L 200,234 Z" fill="var(--gold)" />
+                  <path d="M 203,232 L 212,255 L 207,256 L 200,234 Z" fill="var(--gold)" />
+                </g>
+                
+                <g id="heads-group"></g>
+              </svg>
+              <div class="tap-remove-hint">tap a flower head to prune it</div>
+            </div>
+
+            <!-- Selectors Panel -->
+            <div class="builder-selectors">
+              
+              <div class="select-group">
+                <span class="select-label">Choose Flower</span>
+                <div class="flower-options-row">
+                  <button class="flower-btn active" data-flower="rose" onclick="selectFlowerType('rose', this)">🌹 Rose</button>
+                  <button class="flower-btn" data-flower="tulip" onclick="selectFlowerType('tulip', this)">🌷 Tulip</button>
+                  <button class="flower-btn" data-flower="daisy" onclick="selectFlowerType('daisy', this)">🌼 Daisy</button>
+                  <button class="flower-btn" data-flower="lavender" onclick="selectFlowerType('lavender', this)">🪻 Lavender</button>
+                  <button class="flower-btn" data-flower="peony" onclick="selectFlowerType('peony', this)">🌸 Peony</button>
+                </div>
+              </div>
+
+              <div class="select-group">
+                <span class="select-label">Choose Color</span>
+                <div class="color-options-row">
+                  <div class="color-dot active" data-color="red" style="background:#dc2626;" onclick="selectFlowerColor('red', this)"></div>
+                  <div class="color-dot" data-color="pink" style="background:#db2777;" onclick="selectFlowerColor('pink', this)"></div>
+                  <div class="color-dot" data-color="yellow" style="background:#eab308;" onclick="selectFlowerColor('yellow', this)"></div>
+                  <div class="color-dot" data-color="white" style="background:#f3f4f6;" onclick="selectFlowerColor('white', this)"></div>
+                  <div class="color-dot" data-color="purple" style="background:#7c3aed;" onclick="selectFlowerColor('purple', this)"></div>
+                  <div class="color-dot" data-color="orange" style="background:#ea580c;" onclick="selectFlowerColor('orange', this)"></div>
+                </div>
+              </div>
+
+              <!-- Action buttons -->
+              <div class="builder-buttons">
+                <button class="primary-btn" style="padding: 10px;" id="add-flower-btn" onclick="addFlowerToBouquet()">Add Rose ✦</button>
+                <button class="primary-btn" style="background:var(--sky-deep); border:1px solid var(--border-color); color:var(--text-main); padding:10px; box-shadow:none;" onclick="clearBouquet()" title="Reset Bouquet">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                    <path d="M21 3v5h-5"/>
+                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+                    <path d="M3 21v-5h5"/>
+                  </svg>
+                </button>
+              </div>
+              
+              <button class="primary-btn gift-bouquet-btn" onclick="giftBouquet()">🎁 Gift this bouquet</button>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Navigation Bar -->
+      <nav class="bottom-nav">
+        <!-- Letter Tab -->
+        <button class="nav-item active" onclick="navigateToTab('letter')" id="nav-letter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          <span>Letter</span>
+        </button>
+        
+        <!-- Truths Tab -->
+        <button class="nav-item" onclick="navigateToTab('truths')" id="nav-truths">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>Truths</span>
+        </button>
+
+        <!-- Memories Tab -->
+        <button class="nav-item" onclick="navigateToTab('memories')" id="nav-memories">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+            <circle cx="8.5" cy="8.5" r="1.5"/>
+            <polyline points="21,15 16,10 5,21"/>
+          </svg>
+          <span>Memories</span>
+        </button>
+
+        <!-- Meter Tab -->
+        <button class="nav-item" onclick="navigateToTab('meter')" id="nav-meter">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+          <span>Meter</span>
+        </button>
+
+        <!-- Heart Tab -->
+        <button class="nav-item" onclick="navigateToTab('heart')" id="nav-heart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span>Heart</span>
+        </button>
+
+        <!-- Bouquet Tab -->
+        <button class="nav-item" onclick="navigateToTab('bouquet')" id="nav-bouquet">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 5c-1.66 0-3 1.34-3 3 0 1.66 1.34 3 3 3s3-1.34 3-3c0-1.66-1.34-3-3-3z"/>
+            <path d="M12 13c-1.66 0-3 1.34-3 3 0 1.66 1.34 3 3 3s3-1.34 3-3c0-1.66-1.34-3-3-3z"/>
+            <path d="M5 12c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3z"/>
+            <path d="M13 12c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3-3-1.34-3-3z"/>
+          </svg>
+          <span>Bouquet</span>
+        </button>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">×</button>
+      <div class="lightbox-img-wrapper">
+        <img id="lightbox-img" src="" alt="Zoom Memory" />
+      </div>
+      <div class="lightbox-quote" id="lightbox-caption">Caption text ✦</div>
+    </div>
+  </div>
+
+  <!-- BOUQUET GIFTING MODAL -->
+  <div class="gift-modal" id="gift-modal" onclick="closeGiftModal()">
+    <div class="gift-modal-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeGiftModal()">×</button>
+      <h2 class="section-title" style="margin-bottom: 12px; color: #fff;">Gift for You</h2>
+      <div class="gift-bouquet-svg-container" id="gift-bouquet-container">
+        <!-- Cloned bouquet SVG will render here -->
+      </div>
+      <div class="gift-card-note">
+        Handcrafted with love.<br><br>
+        May these flowers never wither, just like my love and gratitude for you. Happy Girlfriend's Day! 🌸
+      </div>
+      <button class="primary-btn" onclick="closeGiftModal()">Close with Love 💖</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. GLOBAL STATE & CONFIGURATION
+       ========================================================================== */
+    let passCodeEntered = '';
+    const correctCode = '0108'; 
+    let currentTab = 'letter';
+    
+    // Quiz compatibility state
+    let quizScore = { q1: '', q2: '' };
+    
+    // Bouquet builder selections
+    let selectedFlowerType = 'rose';
+    let selectedFlowerColor = 'red';
+    let bouquetFlowers = []; 
+    let flowerIdCounter = 0;
+
+    // Color code database for rendering SVGs
+    const FLOWER_COLORS = {
+      red: { main: '#dc2626', light: '#ef4444', dark: '#991b1b', dark2: '#7f1d1d' },
+      pink: { main: '#db2777', light: '#ec4899', dark: '#9d174d', dark2: '#831843' },
+      yellow: { main: '#eab308', light: '#facc15', dark: '#a16207', dark2: '#854d0e' },
+      white: { main: '#e5e7eb', light: '#f9fafb', dark: '#9ca3af', dark2: '#6b7280' },
+      purple: { main: '#7c3aed', light: '#8b5cf6', dark: '#5b21b6', dark2: '#4c1d95' },
+      orange: { main: '#ea580c', light: '#f97316', dark: '#9a3412', dark2: '#7c2d12' }
+    };
+
+    // Heartbeats Counter State
+    let heartbeatsCount = parseInt(localStorage.getItem('gf_heartbeats_count')) || 0;
+
+    /* ==========================================================================
+       2. MUSIC CONTROLLER (BGM AUTOMATION)
+       ========================================================================== */
+    const bgmPlayer = document.getElementById('bgm-player');
+    const musicWidget = document.getElementById('music-widget');
+    const musicDisc = document.getElementById('music-disc-btn');
+    const playIcon = document.getElementById('widget-play-svg');
+    const pauseIcon = document.getElementById('widget-pause-svg');
+    const volumeSlider = document.getElementById('widget-volume-slider');
+
+    // Configure initial parameters
+    bgmPlayer.volume = 0.5;
+
+    // Handle audio loading errors (e.g. if the song folder was not copied to the phone)
+    bgmPlayer.addEventListener('error', () => {
+      console.log("Local audio load failed. Swapping to online lofi stream fallback...");
+      bgmPlayer.src = "https://assets.codepen.io/4358584/Anitek_-_01_-_Kisses.mp3";
+      bgmPlayer.load();
+      
+      // Attempt playback of online fallback stream
+      const playPromise = bgmPlayer.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicDisc.classList.add('playing');
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          removeAllAudioListeners();
+        }).catch(err => {
+          console.log("Online lofi stream waiting for user gesture:", err);
+        });
+      }
+    });
+
+    function playAudio() {
+      if (!bgmPlayer.paused) return;
+
+      const playPromise = bgmPlayer.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          musicDisc.classList.add('playing');
+          playIcon.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          removeAllAudioListeners();
+        }).catch(err => {
+          console.log("Audio unlock waiting for user gesture:", err);
+        });
+      }
+    }
+
+    function removeAllAudioListeners() {
+      document.removeEventListener('click', triggerPlayFallback);
+      document.removeEventListener('touchstart', triggerPlayFallback);
+      document.removeEventListener('touchend', triggerPlayFallback);
+      document.removeEventListener('pointerdown', triggerPlayFallback);
+      document.removeEventListener('keydown', triggerPlayFallback);
+    }
+
+    function triggerPlayFallback() {
+      playAudio();
+    }
+
+    // Register trusted user interaction events to play music
+    document.addEventListener('click', triggerPlayFallback);
+    document.addEventListener('touchstart', triggerPlayFallback);
+    document.addEventListener('touchend', triggerPlayFallback);
+    document.addEventListener('pointerdown', triggerPlayFallback);
+    document.addEventListener('keydown', triggerPlayFallback);
+
+    // Try to trigger immediately on load
+    playAudio();
+
+    function toggleAudio(e) {
+      if (e) e.stopPropagation();
+      if (bgmPlayer.paused) {
+        bgmPlayer.play();
+        musicDisc.classList.add('playing');
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        bgmPlayer.pause();
+        musicDisc.classList.remove('playing');
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    }
+
+    function toggleMusicWidget(e) {
+      e.stopPropagation();
+      musicWidget.classList.toggle('expanded');
+    }
+
+    // Sync volume slider
+    volumeSlider.addEventListener('input', (e) => {
+      bgmPlayer.volume = e.target.value;
+    });
+
+    /* ==========================================================================
+       3. NAVIGATION STATE TRANSITIONS
+       ========================================================================== */
+    function goToSplash2() {
+      const card1 = document.getElementById('splash-card-1');
+      const card2 = document.getElementById('splash-card-2');
+      
+      // Spawn petals and try playing audio
+      spawnPetalStorm(8);
+      playAudio();
+
+      card1.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      card1.style.opacity = '0';
+      card1.style.transform = 'scale(0.95)';
+      
+      setTimeout(() => {
+        card1.classList.add('hidden');
+        card2.classList.remove('hidden');
+        card2.style.opacity = '0';
+        card2.style.transform = 'scale(0.95)';
+        card2.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        
+        card2.offsetHeight; // reflow
+        card2.style.opacity = '1';
+        card2.style.transform = 'scale(1)';
+      }, 400);
+    }
+
+    function enterLockScreen() {
+      // Fade out splash stage
+      const splash = document.getElementById('splash-stage');
+      const ambientHint = document.getElementById('ambient-hint');
+      
+      splash.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+      splash.style.opacity = '0';
+      splash.style.transform = 'scale(0.95)';
+      if (ambientHint) ambientHint.classList.add('hidden');
+      
+      setTimeout(() => {
+        splash.style.display = 'none';
+        const lockScr = document.getElementById('lock-screen-overlay');
+        lockScr.style.display = 'flex';
+        lockScr.offsetHeight; // reflow
+        lockScr.classList.add('active');
+        spawnPetalStorm(8);
+      }, 400);
+
+      // Start music just in case
+      playAudio();
+    }
+
+
+    function navigateToTab(tabId) {
+      if (currentTab === tabId) return;
+
+      document.getElementById('tab-' + currentTab).classList.remove('active');
+      document.getElementById('nav-' + currentTab).classList.remove('active');
+
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.getElementById('nav-' + tabId).classList.add('active');
+
+      currentTab = tabId;
+
+      if (tabId === 'truths') {
+        setTimeout(initScratchCards, 50);
+      }
+    }
+
+    /* ==========================================================================
+       4. PASSCODE LOCK VERIFICATION
+       ========================================================================== */
+    function typeCode(number) {
+      if (passCodeEntered.length < 4) {
+        passCodeEntered += number;
+        updatePassDots();
+      }
+
+      if (passCodeEntered.length === 4) {
+        setTimeout(verifyPasscode, 150);
+      }
+    }
+
+    function backspaceCode() {
+      if (passCodeEntered.length > 0) {
+        passCodeEntered = passCodeEntered.slice(0, -1);
+        updatePassDots();
+      }
+    }
+
+    function updatePassDots() {
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.getElementById('pass-dot-' + i);
+        if (i <= passCodeEntered.length) {
+          dot.classList.add('filled');
+        } else {
+          dot.classList.remove('filled');
+        }
+      }
+    }
+
+    function verifyPasscode() {
+      if (passCodeEntered === correctCode) {
+        // Unlock
+        const lockScr = document.getElementById('lock-screen-overlay');
+        lockScr.classList.remove('active');
+        
+        setTimeout(() => {
+          lockScr.style.display = 'none';
+          const mainContainer = document.getElementById('main-app-container');
+          mainContainer.classList.add('active');
+          
+          spawnPetalStorm(30);
+        }, 500);
+
+      } else {
+        const dots = document.querySelector('.dots-container');
+        dots.style.animation = 'none';
+        dots.offsetHeight; // reflow
+        dots.style.animation = 'shakeDots 0.4s ease';
+        
+        setTimeout(() => {
+          passCodeEntered = '';
+          updatePassDots();
+        }, 300);
+      }
+    }
+
+    const styleSheet = document.createElement("style");
+    styleSheet.innerText = `
+      @keyframes shakeDots {
+        0%, 100% { transform: translateX(0); }
+        20%, 60% { transform: translateX(-8px); }
+        40%, 80% { transform: translateX(8px); }
+      }
+    `;
+    document.head.appendChild(styleSheet);
+
+    function toggleHintModal(visible) {
+      document.getElementById('hint-modal').style.display = visible ? 'flex' : 'none';
+    }
+
+    /* ==========================================================================
+       5. TAB 1: INTERACTIVE ENVELOPE
+       ========================================================================== */
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      const letter = document.getElementById('full-letter');
+      
+      envelope.classList.add('open');
+      
+      setTimeout(() => {
+        envelope.classList.add('hidden');
+        letter.style.display = 'block';
+        spawnFloatingHearts(letter, 8);
+      }, 700);
+    }
+
+    /* ==========================================================================
+       6. TAB 2: SCRATCH CARDS
+       ========================================================================== */
+    function initScratchCards() {
+      const cards = document.querySelectorAll('.scratch-card');
+      cards.forEach(card => {
+        const canvas = card.querySelector('canvas');
+        if (!canvas || canvas.classList.contains('initialized')) return;
+
+        const rect = card.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+
+        const ctx = canvas.getContext('2d');
+        canvas.classList.add('initialized');
+
+        // Draw Kraft Paper Overlay Design (Cosmic purple-mid tone cover)
+        ctx.fillStyle = '#6c2a68';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Add stardust texture
+        ctx.fillStyle = 'rgba(255, 216, 138, 0.3)';
+        for (let i = 0; i < 60; i++) {
+          const rx = Math.random() * canvas.width;
+          const ry = Math.random() * canvas.height;
+          ctx.beginPath();
+          ctx.arc(rx, ry, Math.random() * 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.strokeStyle = 'rgba(255, 216, 138, 0.45)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
+        ctx.setLineDash([]); // reset
+
+        ctx.fillStyle = '#ffe9bd';
+        ctx.font = 'italic 600 13px "Playfair Display", serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(21, 10, 41, 0.3)';
+        ctx.shadowBlur = 4;
+        ctx.fillText('✦ scratch to reveal ✦', canvas.width / 2, canvas.height / 2);
+        ctx.shadowBlur = 0; // reset
+
+        let isScratching = false;
+
+        function getCoord(e) {
+          const bounding = canvas.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+          return {
+            x: clientX - bounding.left,
+            y: clientY - bounding.top
+          };
+        }
+
+        function drawScratch(e) {
+          if (!isScratching) return;
+          e.preventDefault();
+          const pos = getCoord(e);
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(pos.x, pos.y, 18, 0, Math.PI * 2);
+          ctx.fill();
+          
+          debounceTransparencyCheck();
+        }
+
+        let transparencyTimeout = null;
+        function debounceTransparencyCheck() {
+          if (transparencyTimeout) return;
+          transparencyTimeout = setTimeout(() => {
+            transparencyTimeout = null;
+            
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
+            let transparentCount = 0;
+            const checkStep = 4 * 12; 
+            let totalChecks = 0;
+
+            for (let i = 3; i < data.length; i += checkStep) {
+              totalChecks++;
+              if (data[i] === 0) {
+                transparentCount++;
+              }
+            }
+
+            if (transparentCount / totalChecks > 0.45) {
+              canvas.classList.add('scratched');
+              
+              canvas.removeEventListener('pointerdown', startScratching);
+              canvas.removeEventListener('pointermove', drawScratch);
+              canvas.removeEventListener('pointerup', endScratching);
+              
+              setTimeout(() => {
+                canvas.style.display = 'none';
+              }, 500);
+            }
+          }, 100);
+        }
+
+        function startScratching(e) {
+          isScratching = true;
+          drawScratch(e);
+        }
+
+        function endScratching() {
+          isScratching = false;
+        }
+
+        canvas.addEventListener('pointerdown', startScratching);
+        canvas.addEventListener('pointermove', drawScratch);
+        canvas.addEventListener('pointerup', endScratching);
+        canvas.addEventListener('pointercancel', endScratching);
+      });
+    }
+
+    /* ==========================================================================
+       7. TAB 3: MEMORIES LIGHTBOX
+       ========================================================================== */
+    function openLightbox(imgSrc, captionText) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+
+      img.src = imgSrc;
+      cap.innerText = captionText;
+
+      lightbox.classList.add('active');
+      
+      const container = document.querySelector('.lightbox-content');
+      spawnFloatingHearts(container, 8);
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    /* ==========================================================================
+       8. TAB 4: CHEMISTRY CALCULATOR
+       ========================================================================== */
+    function selectOption(btn) {
+      const question = btn.getAttribute('data-q');
+      const val = btn.getAttribute('data-val');
+
+      const siblings = btn.parentElement.querySelectorAll('.option-btn');
+      siblings.forEach(s => s.classList.remove('selected'));
+
+      btn.classList.add('selected');
+      quizScore['q' + question] = val;
+    }
+
+    function startCompatibilityCalculation() {
+      const name1 = document.getElementById('meter-name-1').value.trim();
+      const name2 = document.getElementById('meter-name-2').value.trim();
+
+      if (!name1 || !name2) {
+        alert("Please enter names to check chemistry! 🌸");
+        return;
+      }
+
+      document.getElementById('meter-card-form').style.display = 'none';
+      const loader = document.getElementById('meter-loader');
+      loader.style.display = 'flex';
+
+      const statusText = document.getElementById('loader-status-text');
+      const steps = [
+        "Synthesizing heartbeats...",
+        "Parsing shared laughs...",
+        "Checking alignment of the stars...",
+        "Confirming endless affection..."
+      ];
+
+      let stepIdx = 0;
+      const interval = setInterval(() => {
+        stepIdx++;
+        if (stepIdx < steps.length) {
+          statusText.innerText = steps[stepIdx];
+        }
+      }, 700);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        showCompatibilityResult(name1, name2);
+      }, 2800);
+    }
+
+    function showCompatibilityResult(n1, n2) {
+      document.getElementById('meter-loader').style.display = 'none';
+      const resultBox = document.getElementById('meter-result-box');
+      resultBox.style.display = 'flex';
+
+      const scoreVal = document.getElementById('result-score-val');
+      const msgText = document.getElementById('result-msg-text');
+
+      const scoreOptions = ["100%", "♾️", "99.9%"];
+      const finalScore = scoreOptions[Math.floor(Math.random() * scoreOptions.length)];
+      scoreVal.innerText = finalScore;
+
+      msgText.innerText = `${n1} ✦ ${n2}`;
+
+      spawnPetalStorm(30);
+      spawnFloatingHearts(resultBox, 12);
+    }
+
+    function resetCompatibilityCalculator() {
+      document.getElementById('meter-name-1').value = '';
+      document.getElementById('meter-name-2').value = '';
+      
+      const options = document.querySelectorAll('.option-btn');
+      options.forEach(o => o.classList.remove('selected'));
+      quizScore = { q1: '', q2: '' };
+
+      document.getElementById('meter-result-box').style.display = 'none';
+      document.getElementById('meter-card-form').style.display = 'flex';
+    }
+
+    /* ==========================================================================
+       9. TAB 5: HEARTBEATS COUNTER & PARTICLES
+       ========================================================================== */
+    function sendHeartbeat(e) {
+      heartbeatsCount++;
+      localStorage.setItem('gf_heartbeats_count', heartbeatsCount);
+      document.getElementById('heartbeat-counter').innerText = heartbeatsCount;
+
+      updateHeartbeatBubble();
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      heart.innerText = '🌸';
+      heart.style.left = x + 'px';
+      heart.style.top = y + 'px';
+      heart.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+
+      e.currentTarget.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 1200);
+
+      const svg = e.currentTarget.querySelector('.beating-heart-svg');
+      svg.style.transform = 'scale(0.8)';
+      setTimeout(() => {
+        svg.style.transform = '';
+      }, 100);
+    }
+
+    function updateHeartbeatBubble() {
+      const bubble = document.getElementById('heartbeat-bubble');
+      
+      if (heartbeatsCount === 0) {
+        bubble.innerText = 'Tap to show how much you care... ✦';
+      } else if (heartbeatsCount < 5) {
+        bubble.innerText = 'Sending beat pulses! Send more... 💓';
+      } else if (heartbeatsCount < 10) {
+        bubble.innerText = 'Sending warm fuzzy cuddles your way! 🧸';
+      } else if (heartbeatsCount < 20) {
+        bubble.innerText = 'You make my heart skip a beat! 🌸';
+      } else if (heartbeatsCount < 40) {
+        bubble.innerText = 'Every single heartbeat belongs to you! ✨';
+      } else if (heartbeatsCount < 60) {
+        bubble.innerText = 'I am completely in your corner permanently. 💖';
+      } else {
+        bubble.innerText = 'Sent to infinity & beyond! I love you so much! ♾️🚀';
+      }
+    }
+
+    /* ==========================================================================
+       10. TAB 6: BOUQUET BUILDER
+       ========================================================================== */
+    function selectFlowerType(type, btn) {
+      selectedFlowerType = type;
+      const row = btn.parentElement.querySelectorAll('.flower-btn');
+      row.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const nameMap = { rose: 'Rose', tulip: 'Tulip', daisy: 'Daisy', lavender: 'Lavender', peony: 'Peony' };
+      document.getElementById('add-flower-btn').innerText = `Add ${nameMap[type]} ✦`;
+    }
+
+    function selectFlowerColor(color, dot) {
+      selectedFlowerColor = color;
+      const row = dot.parentElement.querySelectorAll('.color-dot');
+      row.forEach(d => d.classList.remove('active'));
+      dot.classList.add('active');
+    }
+
+    function addFlowerToBouquet() {
+      if (bouquetFlowers.length >= 24) {
+        alert("The bouquet is full and beautiful! 💐");
+        return;
+      }
+
+      flowerIdCounter++;
+      
+      const angle = (Math.random() - 0.5) * (Math.PI * 0.45); 
+      const distance = 85 + Math.random() * 95; 
+      
+      const headX = 200 + Math.sin(angle) * distance;
+      const headY = 210 - Math.cos(angle) * distance;
+
+      const newFlower = {
+        id: flowerIdCounter,
+        type: selectedFlowerType,
+        color: selectedFlowerColor,
+        headX: headX,
+        headY: headY,
+        angle: angle
+      };
+
+      bouquetFlowers.push(newFlower);
+      renderFlowerElement(newFlower);
+    }
+
+    function renderFlowerElement(flower) {
+      const stemsGroup = document.getElementById('stems-group');
+      const headsGroup = document.getElementById('heads-group');
+      const colors = FLOWER_COLORS[flower.color];
+
+      const ctrlX = (flower.headX + 200) / 2 + (Math.sin(flower.angle) * 15);
+      const ctrlY = (flower.headY + 230) / 2 + 10;
+      
+      const stemPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      stemPath.setAttribute("d", `M ${flower.headX},${flower.headY} Q ${ctrlX},${ctrlY} 200,230`);
+      stemPath.setAttribute("stroke", "#557d33");
+      stemPath.setAttribute("stroke-width", "3");
+      stemPath.setAttribute("fill", "none");
+      stemPath.setAttribute("stroke-linecap", "round");
+      stemPath.setAttribute("data-flower-id", flower.id);
+      
+      stemsGroup.appendChild(stemPath);
+
+      const t = 0.5; 
+      const leafX = (1-t)*(1-t)*flower.headX + 2*t*(1-t)*ctrlX + t*t*200;
+      const leafY = (1-t)*(1-t)*flower.headY + 2*t*(1-t)*ctrlY + t*t*230;
+      
+      const leafGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      leafGroup.setAttribute("data-flower-id", flower.id);
+      
+      const leafRotation = flower.angle > 0 ? "rotate(30)" : "rotate(-30)";
+      leafGroup.setAttribute("transform", `translate(${leafX}, ${leafY}) ${leafRotation}`);
+      
+      const leafPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      leafPath.setAttribute("d", "M 0,0 C -12,-5 -15,5 0,8 C 15,5 12,-5 0,0");
+      leafPath.setAttribute("fill", "#66943f");
+      leafGroup.appendChild(leafPath);
+      stemsGroup.appendChild(leafGroup);
+
+      const outerG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      outerG.setAttribute("class", "flower-interactive-group growing");
+      outerG.setAttribute("data-flower-id", flower.id);
+      outerG.setAttribute("style", `transform-origin: ${flower.headX}px ${flower.headY}px;`);
+      
+      outerG.addEventListener('click', () => pruneFlower(flower.id));
+
+      const innerG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      innerG.setAttribute("class", "flower-head");
+      
+      let content = '';
+      if (flower.type === 'rose') {
+        content = `
+          <path d="M-18,-8 C-26,-20 -8,-35 0,-25 C8,-35 26,-20 18,-8 C26,8 8,20 0,12 C-8,20 -26,8 -18,-8 Z" fill="${colors.main}" opacity="0.9" />
+          <path d="M-10,-6 C-15,-15 -5,-24 0,-18 C5,-24 15,-15 10,-6 C15,5 5,12 0,8 C-5,12 -15,5 -10,-6 Z" fill="${colors.light}" />
+          <path d="M-8,4 C-4,12 0,8 0,8 C0,8 4,12 8,4 C4,4 0,4 0,4 Z" fill="#476b2c" />
+        `;
+        innerG.setAttribute("transform", `translate(${flower.headX}, ${flower.headY}) scale(0.95)`);
+      } 
+      else if (flower.type === 'tulip') {
+        content = `
+          <path d="M-12,4 C-20,-12 -8,-30 0,-22 C-4,-8 -4,4 -12,4 Z" fill="${colors.dark}" />
+          <path d="M12,4 C20,-12 8,-30 0,-22 C4,-8 4,4 12,4 Z" fill="${colors.dark}" />
+          <path d="M-8,4 C-12,-16 0,-32 0,-32 C0,-32 12,-16 8,4 Z" fill="${colors.main}" />
+          <path d="M-4,4 C-7,-12 0,-25 0,-25 C0,-25 7,-12 4,4 Z" fill="${colors.light}" />
+        `;
+        innerG.setAttribute("transform", `translate(${flower.headX}, ${flower.headY})`);
+      } 
+      else if (flower.type === 'daisy') {
+        let petals = '';
+        for (let i = 0; i < 10; i++) {
+          const deg = (i * 36) * Math.PI / 180;
+          const px = Math.cos(deg) * 16;
+          const py = Math.sin(deg) * 16;
+          petals += `<path d="M0,0 Q${Math.cos(deg-0.08)*12},${Math.sin(deg-0.08)*12} ${px},${py} Q${Math.cos(deg+0.08)*12},${Math.sin(deg+0.08)*12} 0,0" fill="${colors.light}" stroke="rgba(0,0,0,0.04)" stroke-width="0.5" />`;
+        }
+        content = `
+          ${petals}
+          <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="0.8" />
+        `;
+        innerG.setAttribute("transform", `translate(${flower.headX}, ${flower.headY}) scale(1.1)`);
+      }
+      else if (flower.type === 'lavender') {
+        content = `
+          <line x1="0" y1="18" x2="0" y2="-35" stroke="#557d33" stroke-width="1.8" />
+          <path d="M-5,4 C-8,0 -4,-5 0,-2 C4,-5 8,0 5,4 C8,8 4,12 0,8 C-4,12 -8,8 -5,4 Z" fill="${colors.main}" transform="translate(0, 8)" />
+          <path d="M-4,-4 C-7,-8 -3,-12 0,-9 C3,-12 7,-8 4,-4 C7,0 3,4 0,1 C-3,4 -7,0 -4,-4 Z" fill="${colors.main}" transform="translate(0, -2) scale(0.9)" />
+          <path d="M-4,-4 C-7,-8 -3,-12 0,-9 C3,-12 7,-8 4,-4 C7,0 3,4 0,1 C-3,4 -7,0 -4,-4 Z" fill="${colors.light}" transform="translate(0, -10) scale(0.8)" />
+          <path d="M-4,-4 C-7,-8 -3,-12 0,-9 C3,-12 7,-8 4,-4 C7,0 3,4 0,1 C-3,4 -7,0 -4,-4 Z" fill="${colors.light}" transform="translate(0, -18) scale(0.7)" />
+          <path d="M-4,-4 C-7,-8 -3,-12 0,-9 C3,-12 7,-8 4,-4 C7,0 3,4 0,1 C-3,4 -7,0 -4,-4 Z" fill="${colors.main}" transform="translate(0, -25) scale(0.6)" />
+        `;
+        innerG.setAttribute("transform", `translate(${flower.headX}, ${flower.headY}) scale(1.1)`);
+      }
+      else if (flower.type === 'peony') {
+        content = `
+          <circle cx="0" cy="0" r="18" fill="${colors.main}" opacity="0.65" />
+          <circle cx="-6" cy="-6" r="12" fill="${colors.main}" opacity="0.8" />
+          <circle cx="6" cy="-6" r="12" fill="${colors.main}" opacity="0.8" />
+          <circle cx="-6" cy="6" r="12" fill="${colors.main}" opacity="0.8" />
+          <circle cx="6" cy="6" r="12" fill="${colors.main}" opacity="0.8" />
+          <circle cx="0" cy="0" r="10" fill="${colors.light}" />
+          <circle cx="0" cy="0" r="3" fill="#fde047" />
+        `;
+        innerG.setAttribute("transform", `translate(${flower.headX}, ${flower.headY}) scale(1.05)`);
+      }
+
+      innerG.innerHTML = content;
+      outerG.appendChild(innerG);
+      headsGroup.appendChild(outerG);
+
+      setTimeout(() => {
+        outerG.classList.remove('growing');
+      }, 500);
+    }
+
+    function pruneFlower(id) {
+      bouquetFlowers = bouquetFlowers.filter(f => f.id !== id);
+
+      const targets = document.querySelectorAll(`[data-flower-id="${id}"]`);
+      targets.forEach(el => {
+        el.style.transition = "all 0.35s cubic-bezier(0.19, 1, 0.22, 1)";
+        el.style.transform = "scale(0)";
+        el.style.opacity = "0";
+        setTimeout(() => el.remove(), 350);
+      });
+    }
+
+    function clearBouquet() {
+      bouquetFlowers = [];
+      document.getElementById('stems-group').innerHTML = '';
+      document.getElementById('heads-group').innerHTML = '';
+    }
+
+    function giftBouquet() {
+      if (bouquetFlowers.length === 0) {
+        alert("Please add some flowers first to build a bouquet! 🌹");
+        return;
+      }
+
+      const modal = document.getElementById('gift-modal');
+      modal.classList.add('active');
+
+      const bouquetSVG = document.getElementById('bouquet-svg');
+      const clone = bouquetSVG.cloneNode(true);
+      
+      clone.removeAttribute('id');
+      clone.setAttribute('width', '100%');
+      clone.setAttribute('height', '100%');
+
+      const container = document.getElementById('gift-bouquet-container');
+      container.innerHTML = '';
+      container.appendChild(clone);
+
+      spawnPetalStorm(35);
+    }
+
+    function closeGiftModal() {
+      document.getElementById('gift-modal').classList.remove('active');
+    }
+
+    /* ==========================================================================
+       11. DYNAMIC MAGICAL EFFECTS (PETAL STORM & SPARKLERS)
+       ========================================================================== */
+    function spawnPetalStorm(count) {
+      const container = document.getElementById('petal-container');
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const petal = document.createElement('div');
+          petal.className = 'petal';
+          
+          const size = 10 + Math.random() * 12;
+          petal.style.width = size + 'px';
+          petal.style.height = size + 'px';
+          petal.style.left = (Math.random() * 100) + 'vw';
+          
+          const duration = 4 + Math.random() * 4;
+          petal.style.animationDuration = duration + 's';
+
+          container.appendChild(petal);
+
+          setTimeout(() => {
+            petal.remove();
+          }, duration * 1000);
+        }, i * 150); 
+      }
+    }
+
+    function spawnFloatingHearts(element, count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          const heartEmojis = ['💖', '🌸', '✨', '💗', '✦'];
+          heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+          
+          const rect = element.getBoundingClientRect();
+          const rx = rect.width / 2 + (Math.random() * 120 - 60);
+          const ry = rect.height / 2 + (Math.random() * 80 - 40);
+
+          heart.style.left = rx + 'px';
+          heart.style.top = ry + 'px';
+          heart.style.setProperty('--drift', (Math.random() * 50 - 25) + 'px');
+
+          element.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 1200);
+        }, i * 100);
+      }
+    }
+  </script>
+
+  <!-- =========================================================
+       12. COSMIC SKY ALIVE ENGINE (INLINE BACKGROUND GENERATION)
+       ========================================================== */ -->
+  <script>
+  (function(){
+    const stage = document.getElementById('bg-stage');
+
+    const CUPID_SVG = `
+      <svg class="cupid-body" viewBox="0 0 64 64" fill="none">
+        <path d="M28 30c-10-6-18-2-20 6 8 3 15 1 20-6z" fill="#ffe9f4"/>
+        <path d="M36 30c10-6 18-2 20 6-8 3-15 1-20-6z" fill="#ffe9f4"/>
+        <circle cx="32" cy="24" r="9" fill="#ffd9c2"/>
+        <path d="M23 34c0-3 4-5 9-5s9 2 9 5v6c0 4-4 7-9 7s-9-3-9-7v-6z" fill="#fff2e6"/>
+      </svg>`;
+
+    const ARROW_SVG = `
+      <svg class="arrow-trail" viewBox="0 0 100 20" fill="none">
+        <line x1="0" y1="10" x2="80" y2="10" stroke="#ffd88a" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M80 4l14 6-14 6z" fill="#ffd88a"/>
+        <circle cx="10" cy="10" r="2" fill="#ff9fc7"/>
+        <circle cx="30" cy="10" r="1.5" fill="#ff9fc7"/>
+        <circle cx="50" cy="10" r="2" fill="#ff9fc7"/>
+      </svg>`;
+
+    // ---- starfield ----
+    for (let i = 0; i < 60; i++){
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.2 + 0.8;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 90 + 'vh';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      s.style.animationDuration = (2 + Math.random() * 3) + 's';
+      stage.appendChild(s);
+    }
+
+    // ---- clouds crossing the whole screen, looping ----
+    const cloudSVG = `<svg viewBox="0 0 200 100" fill="none"><path d="M20 70c-11 0-20-9-20-20 0-10 8-19 18-20 2-13 13-23 27-23 11 0 21 7 25 17 3-2 7-3 11-3 12 0 22 10 22 22 0 1 0 2 0 3 9 2 16 10 16 20 0 12-10 21-22 21H20z" fill="white"/></svg>`;
+    const cloudConfigs = [
+      {top:'8vh',  w:150, dur:38, dir:'right', op:0.9,  delay:0},
+      {top:'18vh', w:100, dur:26, dir:'left',  op:0.7,  delay:-6},
+      {top:'32vh', w:180, dur:50, dir:'right', op:0.55, delay:-20},
+      {top:'55vh', w:110, dur:30, dir:'left',  op:0.6,  delay:-10},
+      {top:'70vh', w:140, dur:44, dir:'right', op:0.4,  delay:-15},
+    ];
+    cloudConfigs.forEach(cfg => {
+      const c = document.createElement('div');
+      c.className = 'cloud';
+      c.style.top = cfg.top;
+      c.style.width = cfg.w + 'px';
+      c.style.opacity = cfg.op;
+      c.style.left = '0';
+      c.style.animation = `${cfg.dir === 'right' ? 'cross-right' : 'cross-left'} ${cfg.dur}s linear infinite`;
+      c.style.animationDelay = cfg.delay + 's';
+      c.innerHTML = cloudSVG;
+      stage.appendChild(c);
+    });
+
+    // ---- cupid + arrow shots, periodic, alternating diagonal paths ----
+    function launchCupid(){
+      // Check if splash stage is visible before launching cupids
+      const splash = document.getElementById('splash-stage');
+      if (splash.classList.contains('fade-out')) return;
+
+      const el = document.createElement('div');
+      el.className = 'cupid-shot';
+      const path = Math.random() > 0.5 ? 'fly-across-1' : 'fly-across-2';
+      const duration = 9 + Math.random() * 5;
+      el.style.animation = `${path} ${duration}s linear forwards`;
+      el.style.top = '0';
+      el.style.left = '0';
+      el.innerHTML = path === 'fly-across-1'
+        ? CUPID_SVG + ARROW_SVG
+        : ARROW_SVG + CUPID_SVG;
+      stage.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000 + 200);
+    }
+    launchCupid();
+    setInterval(launchCupid, 7500);
+
+    // ---- ambient magic dust (sparkle glyphs floating up) ----
+    const glyphs = ['✦','✧','·','⋆','♡'];
+    function spawnDust(){
+      const d = document.createElement('div');
+      d.className = 'dust';
+      d.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+      d.style.left = Math.random() * 100 + 'vw';
+      d.style.top = (40 + Math.random() * 55) + 'vh';
+      d.style.animationDuration = (6 + Math.random()*4) + 's';
+      stage.appendChild(d);
+      setTimeout(() => d.remove(), 10000);
+    }
+    setInterval(spawnDust, 900);
+    for (let i=0;i<10;i++) setTimeout(spawnDust, i*300);
+
+    // ---- shooting stars, occasional ----
+    function launchShootingStar(){
+      const s = document.createElement('div');
+      s.className = 'shooting-star';
+      const startX = Math.random() * 70 + 10; // vw
+      const startY = Math.random() * 30;      // vh
+      const dx = 250 + Math.random() * 200;
+      const dy = 120 + Math.random() * 100;
+      s.style.left = startX + 'vw';
+      s.style.top = startY + 'vh';
+      s.style.setProperty('--sx', dx + 'px');
+      s.style.setProperty('--sy', dy + 'px');
+      s.style.animation = `shoot ${0.9 + Math.random()*0.4}s linear forwards`;
+      stage.appendChild(s);
+      setTimeout(() => s.remove(), 1500);
+    }
+    setTimeout(function schedule(){
+      launchShootingStar();
+      setTimeout(schedule, 6000 + Math.random()*6000);
+    }, 3000);
+
+    // ---- cupid arrow homing in on a random card badge, with impact ----
+    const ARROW_ONLY_SVG = `
+      <svg viewBox="0 0 100 20" fill="none">
+        <line x1="0" y1="10" x2="80" y2="10" stroke="#ffd88a" stroke-width="2" stroke-dasharray="4 4"/>
+        <path d="M80 4l14 6-14 6z" fill="#ffd88a"/>
+        <circle cx="10" cy="10" r="2" fill="#ff9fc7"/>
+        <circle cx="40" cy="10" r="1.5" fill="#ff9fc7"/>
+      </svg>`;
+
+    function strikeBadge(){
+      const splash = document.getElementById('splash-stage');
+      if (splash.classList.contains('fade-out')) return;
+
+      const badges = document.querySelectorAll('.badge');
+      if (!badges.length) return;
+      const target = badges[Math.floor(Math.random()*badges.length)];
+      const rect = target.getBoundingClientRect();
+      const targetX = rect.left + rect.width/2;
+      const targetY = rect.top + rect.height/2;
+
+      // start from a random offscreen edge
+      const edge = Math.floor(Math.random()*4);
+      let startX, startY;
+      if (edge === 0){ startX = -80; startY = Math.random()*window.innerHeight; }
+      else if (edge === 1){ startX = window.innerWidth+80; startY = Math.random()*window.innerHeight; }
+      else if (edge === 2){ startX = Math.random()*window.innerWidth; startY = -80; }
+      else { startX = Math.random()*window.innerWidth; startY = window.innerHeight+80; }
+
+      const angle = Math.atan2(targetY-startY, targetX-startX) * 180/Math.PI;
+
+      const arrow = document.createElement('div');
+      arrow.className = 'homing-arrow';
+      arrow.innerHTML = ARROW_ONLY_SVG;
+      arrow.style.left = startX + 'px';
+      arrow.style.top = startY + 'px';
+      arrow.style.transform = `translate(-50%,-50%) rotate(${angle}deg)`;
+      arrow.style.transition = 'left 1.1s ease-in, top 1.1s ease-in';
+      document.body.appendChild(arrow);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          arrow.style.left = targetX + 'px';
+          arrow.style.top = targetY + 'px';
+        });
+      });
+
+      setTimeout(() => {
+        arrow.remove();
+        
+        // Impact bursts (only if splash stage remains visible)
+        if (splash.classList.contains('fade-out')) return;
+
+        const burst = document.createElement('div');
+        burst.className = 'impact-burst';
+        burst.style.left = (targetX - 5) + 'px';
+        burst.style.top = (targetY - 5) + 'px';
+        document.body.appendChild(burst);
+        setTimeout(() => burst.remove(), 700);
+
+        target.classList.add('badge-flash');
+        setTimeout(() => target.classList.remove('badge-flash'), 750);
+
+        // little heart pop from the badge
+        for (let i=0;i<5;i++){
+          const h = document.createElement('div');
+          h.className = 'click-heart';
+          h.textContent = ['💗','✦','💕'][Math.floor(Math.random()*3)];
+          const a = Math.random()*Math.PI*2;
+          const d = 30 + Math.random()*30;
+          h.style.setProperty('--dx', Math.cos(a)*d + 'px');
+          h.style.setProperty('--dy', Math.sin(a)*d + 'px');
+          h.style.left = targetX + 'px';
+          h.style.top = targetY + 'px';
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 1200);
+        }
+      }, 1150);
+    }
+    
+    // Periodically strike card badges
+    setTimeout(function scheduleStrike(){
+      strikeBadge();
+      setTimeout(scheduleStrike, 9000 + Math.random()*5000);
+    }, 4000);
+
+    // ---- interactive: cursor sparkle trail ----
+    let lastSpark = 0;
+    document.addEventListener('pointermove', (e) => {
+      const now = Date.now();
+      if (now - lastSpark < 40) return;
+      lastSpark = now;
+      const sp = document.createElement('div');
+      sp.className = 'mouse-spark';
+      sp.style.left = (e.clientX - 3) + 'px';
+      sp.style.top = (e.clientY - 3) + 'px';
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 900);
+    });
+
+    // ---- interactive: click heart burst ----
+    document.addEventListener('click', (e) => {
+      // Prevent click burst inside interactive components (like forms, buttons)
+      if (e.target.closest('button') || e.target.closest('input') || e.target.closest('canvas')) return;
+      
+      const count = 6;
+      for (let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'click-heart';
+        h.textContent = ['💗','💕','✦','💓'][Math.floor(Math.random()*4)];
+        const angle = (Math.PI * 2 * i)/count + Math.random()*0.5;
+        const dist = 40 + Math.random()*40;
+        h.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+        h.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+        h.style.left = e.clientX + 'px';
+        h.style.top = e.clientY + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1200);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
